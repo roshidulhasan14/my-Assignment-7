@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
-import Navbar from "./components/CustomerTickets/Navbar/Navbar"
-import Footer from "./components/Footer"
-import './App.css'
+import Navbar from "./components/CustomerTickets/Navbar/Navbar";
+import Footer from "./components/Footer";
+import './App.css';
 
 function App() {
   
@@ -24,7 +24,7 @@ function App() {
       !resolved.some((t) => t.id === ticket.id)
     ) {
       setInProgress([...inProgress, ticket]);
-      alert(`${ticket.title} moved to In-Progress ✅`);
+      alert(`${ticket.title} moved to In-Progress `);
     }
   };
 
@@ -32,7 +32,7 @@ function App() {
   const completeTask = (ticket) => {
     setInProgress(inProgress.filter((t) => t.id !== ticket.id));
     setResolved([...resolved, ticket]);
-    alert(`${ticket.title} marked as Resolved 🎉`);
+    alert(`${ticket.title} marked as Resolved `);
   };
 
   return (
@@ -41,11 +41,11 @@ function App() {
     <div className="p-6 bg-gray-50 min-h-screen">
       {/* Status Counters */}
       <div className="grid grid-cols-2 gap-6 mb-8">
-        <div className="bg-purple-500 text-white p-6 rounded-2xl shadow text-center">
-          <h2 className="text-xl font-bold">In-Progress</h2>
+        <div className="bg-purple-500 bg-[url(/vector1.png)] text-white p-6 rounded-2xl shadow text-center">
+          <h2 className=" text-xl font-bold">In-Progress</h2>
           <p className="text-4xl">{inProgress.length}</p>
         </div>
-        <div className="bg-green-500 text-white p-6 rounded-2xl shadow text-center">
+        <div className="bg-green-500 bg-[url(/vector2.png)] text-white p-6 rounded-2xl shadow text-center">
           <h2 className="text-xl font-bold">Resolved</h2>
           <p className="text-4xl">{resolved.length}</p>
         </div>
@@ -61,23 +61,34 @@ function App() {
                 key={ticket.id}
                 onClick={() => moveToProgress(ticket)}
                 className="cursor-pointer border p-4 bg-white rounded-xl shadow hover:bg-gray-100 transition"
-              >
+               >
                 <div className="flex justify-between items-center">
                   <h4 className="font-bold">{ticket.title}</h4>
+                  <span
+                      className={`text-xs font-semibold px-2 py-1 rounded ${ticket.statusColor}`}
+                    >
+                      {ticket.status}
+                    </span>
+                  
+                </div>
+                <p className="text-sm text-gray-600">{ticket.description}</p>
+                <div className="flex justify-between items-center mb-2">
+                  <span>{ticket.id}</span>
                   <span
                     className={`text-xs font-semibold px-2 py-1 rounded ${ticket.priorityColor}`}
                   >
                     {ticket.priority}
                   </span>
-                </div>
-                <p className="text-sm text-gray-600">{ticket.description}</p>
+                <div/>
                 <div className="mt-2 text-xs text-gray-500">
-                  <p>👤 {ticket.customer}</p>
+                  <p> {ticket.customer}</p>
                   <p>📅 {ticket.createdAt}</p>
                 </div>
               </div>
-            ))}
+            
+
           </div>
+            )},
         </div>
 
         {/* Right Side: Task Status */}
@@ -99,7 +110,7 @@ function App() {
                   Complete
                 </button>
               </div>
-            ))}
+            ))};
           </div>
 
           {/* Resolved Tickets */}
@@ -123,7 +134,7 @@ function App() {
   <Footer></Footer>
   </>
   );
-}
+};
 
 
 export default App;
